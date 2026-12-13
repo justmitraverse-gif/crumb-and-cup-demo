@@ -1,0 +1,10 @@
+{
+  "name": "crumb-and-cup-cafe-demo",
+  "version": "1.0.0",
+  "description": "Crumb & Cup — Modern neighborhood cafe website demo with hero cake animation, filterable menu, offers, and interactive cart.",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 4173 --directory public",
+    "start": "python3 -m http.server 4173 --directory public"
+  }
+}

@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crumb &amp; Cup — Botanical Patisserie, Burgers &amp; Craft Drinks</title>
+  <meta
+    name="description"
+    content="Crumb &amp; Cup is a modern botanical patisserie and cafe featuring multi-layer cakes, seared brioche burgers, craft drinks, custom craving boxes, and interactive demo ordering in ₹ INR."
+  />
+
+  <!-- Modern Patisserie Typography: Fraunces (Display) + DM Sans (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Glassmorphic Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Crumb & Cup home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="11" fill="#184E3E" />
+            <path
+              d="M10.5 20C10.5 16.2 13.8 13.2 18 13.2C22.2 13.2 25.5 16.2 25.5 20V23C25.5 23.8 24.8 24.5 24 24.5H12C11.2 24.5 10.5 23.8 10.5 23V20Z"
+              fill="#FBF9F4"
+            />
+            <path
+              d="M12.2 18.8C14 20.1 16.1 20.1 18 18.8C19.9 17.5 22 17.5 23.8 18.8"
+              stroke="#184E3E"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <circle cx="18" cy="10" r="2.2" fill="#D64550" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Crumb &amp; Cup</span>
+          <span class="brand-sub">Patisserie &amp; Bistro</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list" id="primary-nav-list">
+          <li><a href="#home" class="nav-link is-active" data-nav-target="home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-nav-target="about">About</a></li>
+          <li><a href="#menu" class="nav-link" data-nav-target="menu">Menu</a></li>
+          <li><a href="#box-builder" class="nav-link" data-nav-target="box-builder">Craving Box</a></li>
+          <li><a href="#offers" class="nav-link" data-nav-target="offers">Offers</a></li>
+          <li><a href="#visit" class="nav-link" data-nav-target="visit">Visit</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="auth-pill-btn header-auth-btn"
+          id="header-auth-btn"
+          aria-haspopup="dialog"
+          aria-controls="auth-modal"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.6" />
+            <path d="M5.5 19.5a6.5 6.5 0 0 1 13 0" stroke-linecap="round" />
+          </svg>
+          <span id="header-auth-label">Demo Login</span>
+        </button>
+
+        <button
+          type="button"
+          class="cart-trigger"
+          id="header-cart-btn"
+          aria-label="Open order cart"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 7h12l-1 13H7L6 7z" stroke-linejoin="round" />
+            <path d="M9 7V6a3 3 0 0 1 6 0v1" stroke-linecap="round" />
+          </svg>
+          <span class="cart-trigger__label">Cart</span>
+          <span class="cart-badge" id="header-cart-count">0</span>
+        </button>
+
+        <button type="button" class="btn btn-primary header-order-btn" id="header-order-btn">
+          Order now
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobile-menu-toggle"
+          aria-label="Open navigation menu"
+          aria-controls="mobile-nav-panel"
+          aria-expanded="false"
+        >
+          <span class="hamburger-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <nav aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="#home" class="mobile-nav-link">Home</a></li>
+          <li><a href="#about" class="mobile-nav-link">About</a></li>
+          <li><a href="#menu" class="mobile-nav-link">Menu</a></li>
+          <li><a href="#box-builder" class="mobile-nav-link">Build Craving Box</a></li>
+          <li><a href="#offers" class="mobile-nav-link">Offers</a></li>
+          <li><a href="#visit" class="mobile-nav-link">Visit</a></li>
+        </ul>
+        <div class="mobile-nav-cta">
+          <button type="button" class="btn btn-secondary btn-block" id="mobile-auth-btn">
+            Demo Login
+          </button>
+          <button type="button" class="btn btn-primary btn-block" id="mobile-order-btn">
+            Order now (View Cart)
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         HOME / HERO SECTION — Botanical Editorial + 3-Slide Cake Video Reel
+         =================================================================== -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="hero-ambient" aria-hidden="true">
+        <span class="hero-orb hero-orb--emerald"></span>
+        <span class="hero-orb hero-orb--coral"></span>
+        <span class="hero-orb hero-orb--amber"></span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal="up">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Botanical Patisserie &amp; Cafe · Sample Menu in ₹ INR
+          </p>
+
+          <h1 class="hero-title" id="hero-heading">
+            A little moment of <em>something sweet</em>.
+          </h1>
+
+          <p class="hero-subtitle">
+            Velvet layer cakes, seared brioche burgers, and cold-whisked matcha drinks — crafted fresh
+            every morning in our sunlit corner kitchen.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary btn-lg">
+              Explore 5 categories
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#box-builder" class="btn btn-coral btn-lg">
+              Build a Craving Box
+            </a>
+            <button type="button" class="btn btn-secondary btn-lg" id="hero-order-btn">
+              Order now
+            </button>
+          </div>
+
+          <!-- Quick Jump Pills for the 5 Menu Categories -->
+          <div class="hero-quick-cats" aria-label="Quick menu category links">
+            <span class="hero-quick-cats__label">Jump to:</span>
+            <button type="button" class="quick-cat-pill" data-jump-category="cakes">🍰 Cakes</button>
+            <button type="button" class="quick-cat-pill" data-jump-category="burgers">🍔 Burgers</button>
+            <button type="button" class="quick-cat-pill" data-jump-category="drinks">🥤 Drinks</button>
+            <button type="button" class="quick-cat-pill" data-jump-category="coffee-tea">☕ Coffee &amp; Tea</button>
+            <button type="button" class="quick-cat-pill" data-jump-category="snacks">🍟 Snacks</button>
+          </div>
+
+          <dl class="hero-highlights">
+            <div class="hero-highlight-item hero-highlight-item--emerald">
+              <dt>3-Reel Cake Studio</dt>
+              <dd>Layered sponges &amp; berries</dd>
+            </div>
+            <div class="hero-highlight-item hero-highlight-item--coral">
+              <dt>15% Box Savings</dt>
+              <dd>Mix cake, burger &amp; drink</dd>
+            </div>
+            <div class="hero-highlight-item hero-highlight-item--amber">
+              <dt>Pickup in 15 mins</dt>
+              <dd>Fresh counter prep (demo)</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Multi-Slide Animated Cake Video Carousel (3 Slides, 9:16 composition) -->
+        <div class="hero-media-col" data-reveal="slide-left">
+          <div class="hero-video-card" id="hero-carousel" tabindex="0" aria-roledescription="carousel" aria-label="Cake video reels">
+            <div class="hero-carousel-top">
+              <span class="reel-live-pill">
+                <span class="reel-live-dot" aria-hidden="true"></span>
+                <span id="hero-slide-badge">Reel 01 · Signature Bake</span>
+              </span>
+
+              <div class="hero-slide-arrows">
+                <button type="button" class="slide-arrow-btn" id="hero-prev-slide" aria-label="Previous cake video">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <button type="button" class="slide-arrow-btn" id="hero-next-slide" aria-label="Next cake video">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-video-viewport">
+              <div class="hero-slides-track" id="hero-slides-track">
+                <!-- Populated dynamically from HERO_VIDEO_SLIDES in app.js -->
+              </div>
+            </div>
+
+            <!-- Auto-slide progress bar -->
+            <div class="hero-slide-progress" aria-hidden="true">
+              <div class="hero-slide-progress__bar" id="hero-slide-progress-bar"></div>
+            </div>
+
+            <!-- Controls & caption tucked cleanly below the cake frame -->
+            <div class="hero-video-bar">
+              <div class="hero-video-caption">
+                <span class="caption-badge" id="hero-slide-title">Vanilla &amp; Berry Compote</span>
+                <span class="caption-note" id="hero-motion-note">Whipped mascarpone, sponge &amp; blackberry glaze</span>
+              </div>
+
+              <div class="hero-video-controls">
+                <button
+                  type="button"
+                  class="video-toggle-btn"
+                  id="hero-video-toggle"
+                  aria-pressed="true"
+                  aria-label="Pause cake video"
+                >
+                  <span class="video-toggle-icon" id="hero-video-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                      <rect x="6" y="5" width="4" height="14" rx="1" />
+                      <rect x="14" y="5" width="4" height="14" rx="1" />
+                    </svg>
+                  </span>
+                  <span id="hero-video-label">Pause</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Slide selector pills & quick add button -->
+            <div class="hero-carousel-footer">
+              <div class="hero-slide-dots" id="hero-slide-dots" role="tablist" aria-label="Choose cake video reel">
+                <!-- Populated dynamically via app.js -->
+              </div>
+
+              <button type="button" class="hero-quick-order-btn" id="hero-slide-order-btn">
+                + Add cake
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ANIMATED MARQUEE STRIP
+         =================================================================== -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>🍰 Fresh Layer Cakes</span>
+        <span>✦</span>
+        <span>🍔 Seared Brioche Burgers</span>
+        <span>✦</span>
+        <span>🥤 Sparkling Berry Drinks</span>
+        <span>✦</span>
+        <span>☕ Chikmagalur Espresso</span>
+        <span>✦</span>
+        <span>🍟 Truffle Parmesan Snacks</span>
+        <span>✦</span>
+        <span>🎁 Custom Craving Boxes (15% Off)</span>
+        <span>✦</span>
+        <span>🍰 Fresh Layer Cakes</span>
+        <span>✦</span>
+        <span>🍔 Seared Brioche Burgers</span>
+        <span>✦</span>
+        <span>🥤 Sparkling Berry Drinks</span>
+        <span>✦</span>
+        <span>☕ Chikmagalur Espresso</span>
+        <span>✦</span>
+        <span>🍟 Truffle Parmesan Snacks</span>
+        <span>✦</span>
+        <span>🎁 Custom Craving Boxes (15% Off)</span>
+        <span>✦</span>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         ABOUT SECTION — Craft Pillars + Our Story
+         =================================================================== -->
+    <section class="section about-section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-top-grid">
+          <div class="about-copy" data-reveal="up">
+            <span class="section-eyebrow">About Crumb &amp; Cup</span>
+            <h2 class="section-title" id="about-heading">
+              Warm ovens, botanical mornings, and comfort food made slow.
+            </h2>
+            <p class="about-lead">
+              Crumb &amp; Cup began as a neighborhood dream: a lush, sunlit corner patisserie where
+              cake slices are layered by hand, espresso is dialed in each morning, and warm brioche
+              burgers sit happily beside iced ceremonial matcha.
+            </p>
+            <p class="about-body">
+              Every sponge, compote, and rosemary focaccia is prepared in small batches so whether you
+              drop by for a quiet cappuccino or build a celebratory tasting box for friends, every
+              bite feels unhurried and memorable.
+            </p>
+            <div class="about-stats-row">
+              <div class="about-stat">
+                <strong>5</strong>
+                <span>Crafted Categories</span>
+              </div>
+              <div class="about-stat">
+                <strong>16+</strong>
+                <span>Daily Menu Picks</span>
+              </div>
+              <div class="about-stat">
+                <strong>15%</strong>
+                <span>Custom Box Savings</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-media" data-reveal="slide-left">
+            <div class="story-photo-main">
+              <img
+                src="./images/cappuccino.jpg"
+                alt="Freshly poured cappuccino in a speckled stoneware cup on a sunlit oak cafe table"
+                loading="lazy"
+              />
+            </div>
+            <div class="story-photo-inset">
+              <img
+                src="./images/chocolate-cake.jpg"
+                alt="Rich dark chocolate layered cake slice on cream linen in warm daylight"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="craft-grid" data-reveal="up">
+          <article class="craft-card craft-card--coral">
+            <div class="craft-icon craft-icon--coral" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M4 14h16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4z" />
+                <path d="M6 14v-2a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2" />
+                <path d="M12 5v4" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Scratch-Baked Cakes</h3>
+            <p>
+              Real butter, 70% dark cocoa, pistachio cream, and berry compotes layered fresh every
+              morning.
+            </p>
+          </article>
+
+          <article class="craft-card craft-card--amber">
+            <div class="craft-icon craft-icon--amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <circle cx="12" cy="12" r="8" />
+                <path d="M12 8v4l2.5 2.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>All-Day Burger Kitchen</h3>
+            <p>
+              Toasted brioche cheeseburgers, crispy buttermilk fillets, and rosemary focaccia melts
+              cooked to order.
+            </p>
+          </article>
+
+          <article class="craft-card craft-card--emerald">
+            <div class="craft-icon craft-icon--emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M5 10h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-5z" />
+                <path d="M16 11h2a2.5 2.5 0 0 1 0 5h-2" />
+                <path d="M8 6c0-1 .8-1.5.8-2.5M12 6c0-1 .8-1.5.8-2.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Drinks &amp; Botanical Matcha</h3>
+            <p>
+              Sparkling berry lemonades, Chikmagalur espresso, and cold-whisked ceremonial matcha over
+              ice.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CUSTOMER FAVOURITES
+         =================================================================== -->
+    <section class="section favourites-section" aria-labelledby="favourites-heading">
+      <div class="container">
+        <div class="section-heading-row" data-reveal="up">
+          <div>
+            <span class="section-eyebrow">Most Ordered · House Highlights</span>
+            <h2 class="section-title" id="favourites-heading">Customer favourites</h2>
+          </div>
+          <a href="#menu" class="text-link">
+            Browse full menu
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <div class="cards-grid cards-grid--4" id="favourites-grid">
+          <!-- Populated cleanly via app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FULL INTERACTIVE MENU SECTION — 5 Categories + Search
+         =================================================================== -->
+    <section class="section menu-section" id="menu" aria-labelledby="menu-heading">
+      <div class="container">
+        <div class="section-heading-row section-heading-row--wrap" data-reveal="up">
+          <div>
+            <span class="section-eyebrow">5 Categories · Sample Pricing in ₹ INR</span>
+            <h2 class="section-title" id="menu-heading">Explore the menu</h2>
+            <p class="section-desc">
+              Switch across Cakes, Burgers, Drinks, Coffee &amp; Tea, and Snacks—or search for a
+              craving below.
+            </p>
+          </div>
+
+          <div class="menu-tools">
+            <label class="menu-search-box" aria-label="Search menu items">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <input
+                type="search"
+                id="menu-search-input"
+                placeholder="Search cakes, burgers, drinks..."
+                autocomplete="off"
+              />
+            </label>
+            <div class="menu-meta-pill" aria-live="polite" id="menu-count-pill">
+              Showing all 16 items
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs (All + 5 Categories) -->
+        <div
+          class="menu-tabs"
+          id="menu-tabs"
+          role="tablist"
+          aria-label="Filter menu by category"
+        >
+          <!-- Populated cleanly via app.js -->
+        </div>
+
+        <!-- Menu Items Grid -->
+        <div class="cards-grid cards-grid--3" id="menu-grid" role="tabpanel">
+          <!-- Populated cleanly via app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         NEW INTERACTIVE FEATURE — BUILD YOUR CRAVING BOX (15% Bundle Deal)
+         =================================================================== -->
+    <section class="section box-builder-section" id="box-builder" aria-labelledby="box-builder-heading">
+      <div class="container">
+        <div class="box-builder-header" data-reveal="up">
+          <div>
+            <span class="section-eyebrow section-eyebrow--light">Interactive Tasting Studio · Save 15%</span>
+            <h2 class="section-title section-title--light" id="box-builder-heading">
+              Build your own Craving Box
+            </h2>
+            <p class="box-builder-desc">
+              Pair any <strong>Cake</strong>, <strong>Burger or Snack</strong>, and <strong>Drink</strong>
+              into a custom tasting tray—or tap a mood preset to auto-match flavours with an instant
+              15% bundle discount.
+            </p>
+          </div>
+
+          <div class="mood-presets" role="group" aria-label="Mood presets for custom box">
+            <!-- Populated dynamically via app.js -->
+          </div>
+        </div>
+
+        <div class="box-builder-grid">
+          <!-- Left: 3 Interactive Pick Steps -->
+          <div class="box-steps-panel" data-reveal="up">
+            <div class="box-step">
+              <div class="box-step__head">
+                <span class="box-step__num">01</span>
+                <h3>Choose your Cake</h3>
+              </div>
+              <div class="box-options-grid" id="box-options-cake"></div>
+            </div>
+
+            <div class="box-step">
+              <div class="box-step__head">
+                <span class="box-step__num">02</span>
+                <h3>Choose your Burger or Snack</h3>
+              </div>
+              <div class="box-options-grid" id="box-options-savory"></div>
+            </div>
+
+            <div class="box-step">
+              <div class="box-step__head">
+                <span class="box-step__num">03</span>
+                <h3>Choose your Drink</h3>
+              </div>
+              <div class="box-options-grid" id="box-options-drink"></div>
+            </div>
+          </div>
+
+          <!-- Right: Live Visual Tray Summary -->
+          <aside class="box-tray-card" id="box-tray-card" aria-live="polite" data-reveal="slide-left">
+            <!-- Rendered dynamically via app.js -->
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         OFFERS SECTION — Featured Coffee & Cake Combo + Deals
+         =================================================================== -->
+    <section class="section offers-section" id="offers" aria-labelledby="offers-heading">
+      <div class="container">
+        <div class="section-heading-row section-heading-row--wrap" data-reveal="up">
+          <div>
+            <span class="section-eyebrow">Curated Pairings</span>
+            <h2 class="section-title" id="offers-heading">Seasonal &amp; combo offers</h2>
+            <p class="section-desc">
+              Featured cafe pairings and daily sample specials. Add any deal straight to your demo cart.
+            </p>
+          </div>
+        </div>
+
+        <div class="offers-layout" id="offers-grid">
+          <!-- Populated cleanly via app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         DELIVERY & PICKUP SECTION
+         =================================================================== -->
+    <section class="section fulfillment-section" id="pickup-delivery" aria-labelledby="fulfillment-heading">
+      <div class="container">
+        <div class="fulfillment-shell">
+          <div class="fulfillment-intro" data-reveal="up">
+            <span class="section-eyebrow">Demo Ordering Options</span>
+            <h2 class="section-title" id="fulfillment-heading">Pickup at the counter or local delivery</h2>
+            <p>
+              Choose how you would like your sample order prepared. No real payment or personal
+              details are collected in this portfolio demo.
+            </p>
+          </div>
+
+          <div class="fulfillment-cards">
+            <article class="fulfillment-card fulfillment-card--amber" data-reveal="up">
+              <div class="fulfillment-card__head">
+                <span class="fulfillment-badge fulfillment-badge--amber">15–20 mins (Sample)</span>
+                <h3>Counter Pickup</h3>
+              </div>
+              <p>
+                Skip the morning queue. Your pastries, hot burgers, and espresso are timed so
+                everything is waiting warm at our pickup shelf.
+              </p>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm fulfillment-select-btn"
+                data-fulfillment="pickup"
+              >
+                Choose pickup in cart
+              </button>
+            </article>
+
+            <article class="fulfillment-card fulfillment-card--emerald" data-reveal="up">
+              <div class="fulfillment-card__head">
+                <span class="fulfillment-badge fulfillment-badge--emerald">₹45 Sample Fee · Free ₹600+</span>
+                <h3>Neighborhood Delivery</h3>
+              </div>
+              <p>
+                Delivered within 3 km of our sample cafe address in compostable boxes and
+                spill-safe cup carriers (30–45 mins demo window).
+              </p>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm fulfillment-select-btn"
+                data-fulfillment="delivery"
+              >
+                Choose delivery in cart
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VISIT US SECTION — Sample Hours, Address, Contact & Map
+         =================================================================== -->
+    <section class="section visit-section" id="visit" aria-labelledby="visit-heading">
+      <div class="container">
+        <div class="section-heading-row section-heading-row--wrap" data-reveal="up">
+          <div>
+            <span class="section-eyebrow">Sample Contact &amp; Hours (Demo Only)</span>
+            <h2 class="section-title" id="visit-heading">Visit Crumb &amp; Cup</h2>
+            <p class="section-desc">
+              All location, hours, phone, and email details below are clearly labeled sample
+              placeholders for this demo website.
+            </p>
+          </div>
+        </div>
+
+        <div class="visit-grid">
+          <div class="visit-details-card" data-reveal="up">
+            <div class="visit-block">
+              <div class="visit-block-head">
+                <h3>Sample Opening Hours</h3>
+                <span class="sample-pill">Editable Demo</span>
+              </div>
+              <dl class="hours-list" id="hours-list">
+                <!-- Populated cleanly via app.js -->
+              </dl>
+            </div>
+
+            <div class="visit-block">
+              <div class="visit-block-head">
+                <h3>Sample Address &amp; Contact</h3>
+                <span class="sample-pill sample-pill--amber">Placeholder Info</span>
+              </div>
+              <address class="visit-address" id="visit-address">
+                <!-- Populated cleanly via app.js -->
+              </address>
+              <div class="visit-contact-actions">
+                <a href="tel:+919876501420" class="btn btn-outline btn-sm" id="visit-phone-link">
+                  Call +91 98765 01420
+                </a>
+                <a href="mailto:hello@crumbandcup.example" class="btn btn-outline btn-sm" id="visit-email-link">
+                  Email Demo Address
+                </a>
+                <button type="button" class="btn btn-ghost btn-sm" id="copy-address-btn">
+                  Copy sample address
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botanical Illustrated Map Placeholder -->
+          <div class="visit-map-card" data-reveal="slide-left">
+            <div class="map-header">
+              <div>
+                <strong>Map Placeholder</strong>
+                <span>24 Maplewood Lane, Indiranagar · Bengaluru (Sample)</span>
+              </div>
+              <span class="sample-pill sample-pill--coral">Embed Real Map Here</span>
+            </div>
+
+            <div class="map-canvas" role="img" aria-label="Sample neighborhood map showing Crumb & Cup at 24 Maplewood Lane near Willow Park">
+              <svg viewBox="0 0 600 380" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                <rect width="600" height="380" fill="#E8EFE9" />
+                <!-- Park green area -->
+                <rect x="380" y="25" width="190" height="125" rx="18" fill="#CBE0D2" />
+                <text x="475" y="92" text-anchor="middle" fill="#184E3E" font-size="13" font-family="sans-serif" font-weight="600">
+                  Willow Park
+                </text>
+
+                <!-- Streets -->
+                <path d="M0 190 H600" stroke="#FBF9F4" stroke-width="24" />
+                <path d="M0 190 H600" stroke="#C8D9CE" stroke-width="1.5" stroke-dasharray="6 6" />
+                <path d="M235 0 V380" stroke="#FBF9F4" stroke-width="22" />
+                <path d="M235 0 V380" stroke="#C8D9CE" stroke-width="1.5" stroke-dasharray="6 6" />
+                <path d="M0 305 H600" stroke="#F5F8F4" stroke-width="12" />
+                <path d="M445 150 V380" stroke="#F5F8F4" stroke-width="12" />
+
+                <!-- City blocks -->
+                <rect x="34" y="34" width="175" height="125" rx="10" fill="#DCE7DF" />
+                <rect x="34" y="218" width="175" height="68" rx="10" fill="#DCE7DF" />
+                <rect x="262" y="218" width="160" height="68" rx="10" fill="#DCE7DF" />
+
+                <!-- Street Labels -->
+                <text x="120" y="194" text-anchor="middle" fill="#355248" font-size="12" font-family="sans-serif" font-weight="600">
+                  Maplewood Lane
+                </text>
+                <text x="235" y="105" text-anchor="middle" fill="#355248" font-size="11" font-family="sans-serif" font-weight="600" transform="rotate(-90 235 105)">
+                  12th Main Road
+                </text>
+
+                <!-- Cafe Pin -->
+                <g transform="translate(295, 165)">
+                  <circle cx="0" cy="0" r="34" fill="#D64550" fill-opacity="0.16" />
+                  <path d="M0 -34 C-13 -34 -23 -24 -23 -11 C-23 6 0 24 0 24 C0 24 23 6 23 -11 C23 -24 13 -34 0 -34 Z" fill="#D64550" />
+                  <circle cx="0" cy="-12" r="7.5" fill="#FBF9F4" />
+                  <rect x="-74" y="30" width="148" height="34" rx="17" fill="#113228" />
+                  <text x="0" y="51" text-anchor="middle" fill="#FBF9F4" font-size="12" font-family="sans-serif" font-weight="600">
+                    Crumb &amp; Cup (Sample)
+                  </text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="map-footer">
+              <span>Two-wheeler &amp; 15-min pickup parking out front (sample note)</span>
+              <button type="button" class="text-link-btn" id="directions-note-btn">
+                Directions info
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       FOOTER
+       =================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand brand--footer">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+              <rect x="2" y="2" width="32" height="32" rx="10" fill="#184E3E" />
+              <path
+                d="M11 19.5C11 15.9 14.1 13 18 13C21.9 13 25 15.9 25 19.5V22.5C25 23.3 24.3 24 23.5 24H12.5C11.7 24 11 23.3 11 22.5V19.5Z"
+                fill="#FBF9F4"
+              />
+              <circle cx="18" cy="10.2" r="2" fill="#D64550" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Crumb &amp; Cup</span>
+            <span class="brand-sub">Botanical Patisserie</span>
+          </span>
+        </a>
+        <p class="footer-tagline">
+          Scratch-baked cakes, seared brioche burgers, and craft drinks made for slowing down.
+        </p>
+        <div class="footer-account-bar">
+          <span class="footer-account-status" id="footer-auth-status">Browsing as Guest</span>
+          <button
+            type="button"
+            class="footer-auth-btn"
+            id="footer-auth-btn"
+            aria-haspopup="dialog"
+            aria-controls="auth-modal"
+          >
+            Demo Login
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu (5 Categories)</a></li>
+          <li><a href="#box-builder">Craving Box Builder</a></li>
+          <li><a href="#offers">Offers</a></li>
+          <li><a href="#visit">Visit Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Sample Hours</h3>
+        <ul class="footer-meta-list">
+          <li>Tue–Fri: 8:00 AM – 9:00 PM</li>
+          <li>Sat–Sun: 8:30 AM – 10:00 PM</li>
+          <li>Mon: Closed</li>
+          <li><button type="button" class="footer-action-link" id="footer-open-cart-btn">Open Demo Cart</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Sample Contact</h3>
+        <ul class="footer-meta-list">
+          <li>24 Maplewood Lane, Indiranagar</li>
+          <li>Bengaluru, KA 560038 (Sample)</li>
+          <li><a href="tel:+919876501420">+91 98765 01420</a></li>
+          <li><a href="mailto:hello@crumbandcup.example">hello@crumbandcup.example</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>
+        Crumb &amp; Cup — Portfolio Demo Website. All products, ₹ prices, offers, member login, hours,
+        and contact details are sample placeholders.
+      </p>
+      <a href="#home" class="back-to-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- ===================================================================
+       FLOATING MOBILE CART BAR
+       =================================================================== -->
+  <div class="mobile-cart-bar" id="mobile-cart-bar" hidden>
+    <button type="button" class="mobile-cart-bar__btn" id="mobile-cart-bar-btn">
+      <span>
+        <strong id="mobile-cart-count">0 items</strong> in demo cart
+      </span>
+      <span class="mobile-cart-bar__cta">
+        View cart · <span id="mobile-cart-subtotal">₹0</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- ===================================================================
+       INTERACTIVE CART & DEMO ORDER DRAWER
+       =================================================================== -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+
+  <aside
+    class="cart-drawer"
+    id="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+    hidden
+  >
+    <div class="cart-drawer__header">
+      <div>
+        <span class="sample-pill">Portfolio Demo Cart</span>
+        <h2 id="cart-drawer-title">Your Order</h2>
+      </div>
+      <button
+        type="button"
+        class="icon-close-btn"
+        id="cart-close-btn"
+        aria-label="Close order cart"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="demo-order-notice">
+      <strong>Demo Notice:</strong> Sample ordering preview in ₹ INR. No real payment or personal
+      information is collected or transmitted.
+    </div>
+
+    <div class="cart-drawer__body" id="cart-drawer-body"></div>
+    <div class="cart-drawer__footer" id="cart-drawer-footer"></div>
+  </aside>
+
+  <!-- ===================================================================
+       DEMO MEMBER LOGIN / LOGOUT MODAL
+       =================================================================== -->
+  <div class="modal-backdrop" id="auth-backdrop" hidden></div>
+
+  <div
+    class="auth-modal"
+    id="auth-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="auth-modal-title"
+    hidden
+  >
+    <div class="auth-modal__header">
+      <div>
+        <span class="sample-pill sample-pill--amber">Sample Member Session</span>
+        <h2 id="auth-modal-title">Demo Cafe Account</h2>
+      </div>
+      <button
+        type="button"
+        class="icon-close-btn"
+        id="auth-close-btn"
+        aria-label="Close demo login modal"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="auth-modal__body" id="auth-modal-body"></div>
+  </div>
+
+  <!-- Live Toast Feedback -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
